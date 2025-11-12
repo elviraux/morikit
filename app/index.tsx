@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import {
   View,
   Text,
@@ -11,6 +11,9 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter, useFocusEffect } from 'expo-router';
+import { MOCK_PRODUCTS } from '@/data/mockProducts';
+import { getBagItemCount } from '@/services/storage';
 
 // Color Palette
 const COLORS = {
@@ -21,69 +24,20 @@ const COLORS = {
   white: '#FFFFFF',
 };
 
-// Mock Product Data
-interface Product {
-  id: string;
-  image: string;
-  fabricType: string;
-  name: string;
-  rating: number;
-  price: number;
-  originalPrice?: number;
-  discount?: string;
-  colors: string[];
-  availableColors: number;
-}
-
-const MOCK_PRODUCTS: Product[] = [
-  {
-    id: '1',
-    image: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&h=800&fit=crop',
-    fabricType: 'ribbed fabric',
-    name: 'Ribbed Clever Zip Footed Baby Pajamas',
-    rating: 4.9,
-    price: 32.00,
-    originalPrice: 40.00,
-    discount: '20% OFF - AUTO APPLIED',
-    colors: ['#8B7BA8', '#B2C4B2', '#D4A5A5', '#FFC4A3', '#FFD4B8', '#E8C9A1'],
-    availableColors: 14,
-  },
-  {
-    id: '2',
-    image: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&h=800&fit=crop',
-    fabricType: 'signature fabric',
-    name: 'Clever Zip Baby Pajamas',
-    rating: 4.9,
-    price: 34.00,
-    originalPrice: 42.50,
-    discount: '20% OFF - AUTO APPLIED',
-    colors: ['#F5E6D3', '#B2C4B2', '#FFFFFF', '#B8D4E8', '#A8C5D1'],
-    availableColors: 13,
-  },
-  {
-    id: '3',
-    image: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800&h=800&fit=crop',
-    fabricType: 'organic cotton',
-    name: 'Soft Knit Sleep Gown',
-    rating: 4.8,
-    price: 28.00,
-    colors: ['#FFE4E1', '#B2C4B2', '#E8E8E8'],
-    availableColors: 8,
-  },
-  {
-    id: '4',
-    image: 'https://images.unsplash.com/photo-1544179338-85f7c33c48d3?w=800&h=800&fit=crop',
-    fabricType: 'ribbed fabric',
-    name: 'Two-Way Zip Baby Sleeper',
-    rating: 4.9,
-    price: 36.00,
-    colors: ['#C8A2C8', '#B2C4B2', '#FFB6C1', '#FFDAB9'],
-    availableColors: 10,
-  },
-];
-
 export default function ProductCollectionScreen() {
-  const [cartCount] = useState(0);
+  const router = useRouter();
+  const [cartCount, setCartCount] = useState(0);
+
+  useFocusEffect(
+    useCallback(() => {
+      loadCartCount();
+    }, [])
+  );
+
+  const loadCartCount = async () => {
+    const count = await getBagItemCount();
+    setCartCount(count);
+  };
 
   const renderHeader = () => (
     <>
@@ -108,7 +62,10 @@ export default function ProductCollectionScreen() {
         <Text style={styles.logo}>MORI</Text>
 
         <View style={styles.headerRight}>
-          <TouchableOpacity style={styles.cartButton}>
+          <TouchableOpacity
+            style={styles.cartButton}
+            onPress={() => router.push('/bag')}
+          >
             <Ionicons name="bag-outline" size={24} color={COLORS.sage} />
             {cartCount > 0 && (
               <View style={styles.cartBadge}>
@@ -179,8 +136,13 @@ export default function ProductCollectionScreen() {
     </View>
   );
 
-  const renderProductCard = (product: Product) => (
-    <View key={product.id} style={styles.productCard}>
+  const renderProductCard = (product: typeof MOCK_PRODUCTS[0]) => (
+    <TouchableOpacity
+      key={product.id}
+      style={styles.productCard}
+      onPress={() => router.push(`/product/${product.id}`)}
+      activeOpacity={0.9}
+    >
       <View style={styles.productImageContainer}>
         <Image
           source={{ uri: product.image }}
@@ -218,7 +180,7 @@ export default function ProductCollectionScreen() {
                 key={index}
                 style={[
                   styles.colorSwatch,
-                  { backgroundColor: color },
+                  { backgroundColor: color.hex },
                 ]}
               />
             ))}
@@ -232,12 +194,12 @@ export default function ProductCollectionScreen() {
           </View>
         </View>
 
-        <TouchableOpacity style={styles.quickShopButton}>
+        <View style={styles.quickShopButton}>
           <Ionicons name="add-circle-outline" size={24} color={COLORS.charcoal} />
           <Text style={styles.quickShopText}>quick shop</Text>
-        </TouchableOpacity>
+        </View>
       </View>
-    </View>
+    </TouchableOpacity>
   );
 
   const renderProductGrid = () => (
@@ -540,6 +502,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 6,
     paddingVertical: 8,
+    pointerEvents: 'none',
   },
   quickShopText: {
     fontSize: 12,
