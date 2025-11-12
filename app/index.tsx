@@ -14,6 +14,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { MOCK_PRODUCTS } from '@/data/mockProducts';
 import { getBagItemCount } from '@/services/storage';
+import NavigationDrawer from '@/components/NavigationDrawer';
 
 // Color Palette
 const COLORS = {
@@ -27,6 +28,7 @@ const COLORS = {
 export default function ProductCollectionScreen() {
   const router = useRouter();
   const [cartCount, setCartCount] = useState(0);
+  const [drawerVisible, setDrawerVisible] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -51,7 +53,10 @@ export default function ProductCollectionScreen() {
       {/* Header */}
       <View style={styles.header}>
         <View style={styles.headerLeft}>
-          <TouchableOpacity style={styles.iconButton}>
+          <TouchableOpacity
+            style={styles.iconButton}
+            onPress={() => setDrawerVisible(true)}
+          >
             <Ionicons name="menu" size={24} color={COLORS.charcoal} />
           </TouchableOpacity>
           <TouchableOpacity style={styles.iconButton}>
@@ -221,6 +226,11 @@ export default function ProductCollectionScreen() {
         {renderProductGrid()}
         <View style={styles.bottomPadding} />
       </ScrollView>
+      <NavigationDrawer
+        visible={drawerVisible}
+        onClose={() => setDrawerVisible(false)}
+        currentRoute="/"
+      />
     </SafeAreaView>
   );
 }
