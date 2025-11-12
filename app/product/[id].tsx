@@ -41,6 +41,8 @@ export default function ProductDetailScreen() {
   const [selectedColor, setSelectedColor] = useState<string>('');
   const [isWishlisted, setIsWishlisted] = useState(false);
   const heartScale = useState(new Animated.Value(1))[0];
+  const heartRotate = useState(new Animated.Value(0))[0];
+  const heartOpacity = useState(new Animated.Value(1))[0];
 
   const checkWishlistStatus = useCallback(async () => {
     if (product) {
@@ -54,17 +56,53 @@ export default function ProductDetailScreen() {
   }, [checkWishlistStatus]);
 
   const animateHeart = () => {
-    Animated.sequence([
-      Animated.timing(heartScale, {
-        toValue: 1.3,
-        duration: 150,
-        useNativeDriver: true,
-      }),
-      Animated.timing(heartScale, {
-        toValue: 1,
-        duration: 150,
-        useNativeDriver: true,
-      }),
+    // Reset animations
+    heartScale.setValue(1);
+    heartRotate.setValue(0);
+    heartOpacity.setValue(1);
+
+    // Create delightful animation sequence
+    Animated.parallel([
+      // Elastic scale with bounce
+      Animated.sequence([
+        Animated.timing(heartScale, {
+          toValue: 1.4,
+          duration: 200,
+          useNativeDriver: true,
+        }),
+        Animated.spring(heartScale, {
+          toValue: 1,
+          friction: 3,
+          tension: 40,
+          useNativeDriver: true,
+        }),
+      ]),
+      // Playful rotation
+      Animated.sequence([
+        Animated.timing(heartRotate, {
+          toValue: 1,
+          duration: 200,
+          useNativeDriver: true,
+        }),
+        Animated.timing(heartRotate, {
+          toValue: 0,
+          duration: 200,
+          useNativeDriver: true,
+        }),
+      ]),
+      // Subtle opacity pulse
+      Animated.sequence([
+        Animated.timing(heartOpacity, {
+          toValue: 0.7,
+          duration: 100,
+          useNativeDriver: true,
+        }),
+        Animated.timing(heartOpacity, {
+          toValue: 1,
+          duration: 150,
+          useNativeDriver: true,
+        }),
+      ]),
     ]).start();
   };
 
@@ -145,7 +183,20 @@ export default function ProductDetailScreen() {
       </TouchableOpacity>
 
       <TouchableOpacity style={styles.wishlistButton} onPress={toggleWishlist}>
-        <Animated.View style={{ transform: [{ scale: heartScale }] }}>
+        <Animated.View
+          style={{
+            transform: [
+              { scale: heartScale },
+              {
+                rotate: heartRotate.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: ['0deg', '15deg'],
+                }),
+              },
+            ],
+            opacity: heartOpacity,
+          }}
+        >
           <Ionicons
             name={isWishlisted ? 'heart' : 'heart-outline'}
             size={26}

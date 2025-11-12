@@ -3,11 +3,11 @@ import { Product } from '@/types/product';
 export const MOCK_PRODUCTS: Product[] = [
   {
     id: '1',
-    image: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&h=800&fit=crop',
+    image: 'https://replicate.delivery/xezq/dUamu3UgXkr0GJJiF8nCphtbf8HFMOqQmxudWRN5QbjqbM0KA/out-0.webp',
     images: [
-      'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&h=800&fit=crop',
-      'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&h=800&fit=crop',
-      'https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800&h=800&fit=crop',
+      'https://replicate.delivery/xezq/dUamu3UgXkr0GJJiF8nCphtbf8HFMOqQmxudWRN5QbjqbM0KA/out-0.webp',
+      'https://replicate.delivery/xezq/dUamu3UgXkr0GJJiF8nCphtbf8HFMOqQmxudWRN5QbjqbM0KA/out-0.webp',
+      'https://replicate.delivery/xezq/dUamu3UgXkr0GJJiF8nCphtbf8HFMOqQmxudWRN5QbjqbM0KA/out-0.webp',
     ],
     fabricType: 'ribbed fabric',
     name: 'Ribbed Clever Zip Footed Baby Pajamas',
@@ -32,11 +32,11 @@ export const MOCK_PRODUCTS: Product[] = [
   },
   {
     id: '2',
-    image: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&h=800&fit=crop',
+    image: 'https://replicate.delivery/xezq/W9NoAydtq9L1EBDnqZXS9409o8AbaFVZhwuA6xnY0bh1NGaF/out-0.webp',
     images: [
-      'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&h=800&fit=crop',
-      'https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800&h=800&fit=crop',
-      'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&h=800&fit=crop',
+      'https://replicate.delivery/xezq/W9NoAydtq9L1EBDnqZXS9409o8AbaFVZhwuA6xnY0bh1NGaF/out-0.webp',
+      'https://replicate.delivery/xezq/W9NoAydtq9L1EBDnqZXS9409o8AbaFVZhwuA6xnY0bh1NGaF/out-0.webp',
+      'https://replicate.delivery/xezq/W9NoAydtq9L1EBDnqZXS9409o8AbaFVZhwuA6xnY0bh1NGaF/out-0.webp',
     ],
     fabricType: 'signature fabric',
     name: 'Clever Zip Baby Pajamas',
@@ -58,11 +58,11 @@ export const MOCK_PRODUCTS: Product[] = [
   },
   {
     id: '3',
-    image: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800&h=800&fit=crop',
+    image: 'https://replicate.delivery/xezq/GGaDU7w0e8S8fk7BzPgxNOZspO0SjivUru0ET0kZgz7X3YoVA/out-0.webp',
     images: [
-      'https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800&h=800&fit=crop',
-      'https://images.unsplash.com/photo-1544179338-85f7c33c48d3?w=800&h=800&fit=crop',
-      'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&h=800&fit=crop',
+      'https://replicate.delivery/xezq/GGaDU7w0e8S8fk7BzPgxNOZspO0SjivUru0ET0kZgz7X3YoVA/out-0.webp',
+      'https://replicate.delivery/xezq/GGaDU7w0e8S8fk7BzPgxNOZspO0SjivUru0ET0kZgz7X3YoVA/out-0.webp',
+      'https://replicate.delivery/xezq/GGaDU7w0e8S8fk7BzPgxNOZspO0SjivUru0ET0kZgz7X3YoVA/out-0.webp',
     ],
     fabricType: 'organic cotton',
     name: 'Soft Knit Sleep Gown',
@@ -80,11 +80,11 @@ export const MOCK_PRODUCTS: Product[] = [
   },
   {
     id: '4',
-    image: 'https://images.unsplash.com/photo-1544179338-85f7c33c48d3?w=800&h=800&fit=crop',
+    image: 'https://replicate.delivery/xezq/gfHfkhheqVB1uIYbjflJi5BKUOps4fHNkfXFBLXxym9N2NGaF/out-0.webp',
     images: [
-      'https://images.unsplash.com/photo-1544179338-85f7c33c48d3?w=800&h=800&fit=crop',
-      'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&h=800&fit=crop',
-      'https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800&h=800&fit=crop',
+      'https://replicate.delivery/xezq/gfHfkhheqVB1uIYbjflJi5BKUOps4fHNkfXFBLXxym9N2NGaF/out-0.webp',
+      'https://replicate.delivery/xezq/gfHfkhheqVB1uIYbjflJi5BKUOps4fHNkfXFBLXxym9N2NGaF/out-0.webp',
+      'https://replicate.delivery/xezq/gfHfkhheqVB1uIYbjflJi5BKUOps4fHNkfXFBLXxym9N2NGaF/out-0.webp',
     ],
     fabricType: 'ribbed fabric',
     name: 'Two-Way Zip Baby Sleeper',
