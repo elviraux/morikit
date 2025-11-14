@@ -3,11 +3,11 @@ import { Product } from '@/types/product';
 export const MOCK_PRODUCTS: Product[] = [
   {
     id: '1',
-    image: 'https://replicate.delivery/czjl/5azypGpS61IEJFNPCVNX0rMhJZoFvAuetB596ZSONRzoOh0KA/out-0.webp',
+    image: 'https://replicate.delivery/czjl/vFMfDJRVL7S1VSte4lCyMgo1RsFGXcPX7SrKffuBLUY0ufItC/out-0.webp',
     images: [
-      'https://replicate.delivery/czjl/5azypGpS61IEJFNPCVNX0rMhJZoFvAuetB596ZSONRzoOh0KA/out-0.webp',
-      'https://replicate.delivery/czjl/5azypGpS61IEJFNPCVNX0rMhJZoFvAuetB596ZSONRzoOh0KA/out-0.webp',
-      'https://replicate.delivery/czjl/5azypGpS61IEJFNPCVNX0rMhJZoFvAuetB596ZSONRzoOh0KA/out-0.webp',
+      'https://replicate.delivery/czjl/vFMfDJRVL7S1VSte4lCyMgo1RsFGXcPX7SrKffuBLUY0ufItC/out-0.webp',
+      'https://replicate.delivery/czjl/vFMfDJRVL7S1VSte4lCyMgo1RsFGXcPX7SrKffuBLUY0ufItC/out-0.webp',
+      'https://replicate.delivery/czjl/vFMfDJRVL7S1VSte4lCyMgo1RsFGXcPX7SrKffuBLUY0ufItC/out-0.webp',
     ],
     fabricType: 'ribbed fabric',
     name: 'Ribbed Clever Zip Footed Baby Pajamas',
@@ -35,11 +35,11 @@ export const MOCK_PRODUCTS: Product[] = [
   },
   {
     id: '2',
-    image: 'https://replicate.delivery/czjl/h8xXaePUY51f4E34tVtoA4lTZmofUV8AthmpvCfJnndp1JkWB/out-0.webp',
+    image: 'https://replicate.delivery/czjl/zEtWWMt08QINA5P1c3HBCyMpkeebU3N4OJ84uLQ6Epix7HpVA/out-0.webp',
     images: [
-      'https://replicate.delivery/czjl/h8xXaePUY51f4E34tVtoA4lTZmofUV8AthmpvCfJnndp1JkWB/out-0.webp',
-      'https://replicate.delivery/czjl/h8xXaePUY51f4E34tVtoA4lTZmofUV8AthmpvCfJnndp1JkWB/out-0.webp',
-      'https://replicate.delivery/czjl/h8xXaePUY51f4E34tVtoA4lTZmofUV8AthmpvCfJnndp1JkWB/out-0.webp',
+      'https://replicate.delivery/czjl/zEtWWMt08QINA5P1c3HBCyMpkeebU3N4OJ84uLQ6Epix7HpVA/out-0.webp',
+      'https://replicate.delivery/czjl/zEtWWMt08QINA5P1c3HBCyMpkeebU3N4OJ84uLQ6Epix7HpVA/out-0.webp',
+      'https://replicate.delivery/czjl/zEtWWMt08QINA5P1c3HBCyMpkeebU3N4OJ84uLQ6Epix7HpVA/out-0.webp',
     ],
     fabricType: 'signature fabric',
     name: 'Clever Zip Baby Pajamas',
@@ -64,11 +64,11 @@ export const MOCK_PRODUCTS: Product[] = [
   },
   {
     id: '3',
-    image: 'https://replicate.delivery/czjl/q5Wu1ksld8aWK9Vz6SxbYM8p4TCbxVbJw9gh0n7YDettOh0KA/out-0.webp',
+    image: 'https://replicate.delivery/czjl/nDCRIboCMA6wBd2ekokga71f03eTeR2SRYQB88VgDjZRvfItC/out-0.webp',
     images: [
-      'https://replicate.delivery/czjl/q5Wu1ksld8aWK9Vz6SxbYM8p4TCbxVbJw9gh0n7YDettOh0KA/out-0.webp',
-      'https://replicate.delivery/czjl/q5Wu1ksld8aWK9Vz6SxbYM8p4TCbxVbJw9gh0n7YDettOh0KA/out-0.webp',
-      'https://replicate.delivery/czjl/q5Wu1ksld8aWK9Vz6SxbYM8p4TCbxVbJw9gh0n7YDettOh0KA/out-0.webp',
+      'https://replicate.delivery/czjl/nDCRIboCMA6wBd2ekokga71f03eTeR2SRYQB88VgDjZRvfItC/out-0.webp',
+      'https://replicate.delivery/czjl/nDCRIboCMA6wBd2ekokga71f03eTeR2SRYQB88VgDjZRvfItC/out-0.webp',
+      'https://replicate.delivery/czjl/nDCRIboCMA6wBd2ekokga71f03eTeR2SRYQB88VgDjZRvfItC/out-0.webp',
     ],
     fabricType: 'organic cotton',
     name: 'Soft Knit Sleep Gown',
@@ -89,11 +89,11 @@ export const MOCK_PRODUCTS: Product[] = [
   },
   {
     id: '4',
-    image: 'https://replicate.delivery/czjl/t7RYxGXfmeuvj0EZpBZrTvO6mATUyDsdiWfPx8EXufVw1JkWB/out-0.webp',
+    image: 'https://replicate.delivery/czjl/pvfQmCfoVohP50StZoIRSu4wWBEFqglF6RS2AKuzLAs47HpVA/out-0.webp',
     images: [
-      'https://replicate.delivery/czjl/t7RYxGXfmeuvj0EZpBZrTvO6mATUyDsdiWfPx8EXufVw1JkWB/out-0.webp',
-      'https://replicate.delivery/czjl/t7RYxGXfmeuvj0EZpBZrTvO6mATUyDsdiWfPx8EXufVw1JkWB/out-0.webp',
-      'https://replicate.delivery/czjl/t7RYxGXfmeuvj0EZpBZrTvO6mATUyDsdiWfPx8EXufVw1JkWB/out-0.webp',
+      'https://replicate.delivery/czjl/pvfQmCfoVohP50StZoIRSu4wWBEFqglF6RS2AKuzLAs47HpVA/out-0.webp',
+      'https://replicate.delivery/czjl/pvfQmCfoVohP50StZoIRSu4wWBEFqglF6RS2AKuzLAs47HpVA/out-0.webp',
+      'https://replicate.delivery/czjl/pvfQmCfoVohP50StZoIRSu4wWBEFqglF6RS2AKuzLAs47HpVA/out-0.webp',
     ],
     fabricType: 'ribbed fabric',
     name: 'Two-Way Zip Baby Sleeper',
