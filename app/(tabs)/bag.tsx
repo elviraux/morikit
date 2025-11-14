@@ -119,7 +119,7 @@ export default function ShoppingBagScreen() {
 
   const renderBagItem = (item: BagItem) => (
     <View key={item.id} style={styles.itemCard}>
-      <Image source={{ uri: item.image }} style={styles.itemImage} />
+      <Image source={typeof item.image === 'string' ? { uri: item.image } : item.image} style={styles.itemImage} />
 
       <View style={styles.itemContent}>
         <View style={styles.itemHeader}>

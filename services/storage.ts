@@ -1,14 +1,27 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { ImageSource } from '@/types/product';
+import { Image } from 'react-native';
 
 const WISHLIST_KEY = '@morikit_wishlist';
 const SHOPPING_BAG_KEY = '@morikit_shopping_bag';
+
+// Helper function to convert ImageSource to string for storage
+export const imageSourceToString = (source: ImageSource): string => {
+  if (typeof source === 'string') {
+    return source;
+  }
+  // For local images (require()), we need to resolve them to a URI
+  // React Native's Image.resolveAssetSource can help with this
+  const resolvedSource = Image.resolveAssetSource(source);
+  return resolvedSource.uri;
+};
 
 export interface WishlistItem {
   id: string;
   name: string;
   price: number;
   originalPrice?: number;
-  image: string;
+  image: string; // Always stored as string in AsyncStorage
   fabricType: string;
   rating: number;
 }
@@ -19,7 +32,7 @@ export interface BagItem {
   name: string;
   price: number;
   originalPrice?: number;
-  image: string;
+  image: string; // Always stored as string in AsyncStorage
   fabricType: string;
   size: string;
   color: string;

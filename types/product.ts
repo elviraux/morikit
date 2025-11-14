@@ -1,7 +1,10 @@
+// Image source can be either a remote URL (string) or a local require (number)
+export type ImageSource = string | number;
+
 export interface Product {
   id: string;
-  image: string;
-  images: string[]; // Multiple images for gallery
+  image: ImageSource;
+  images: ImageSource[]; // Multiple images for gallery
   fabricType: string;
   name: string;
   rating: number;

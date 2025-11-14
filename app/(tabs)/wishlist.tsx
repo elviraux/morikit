@@ -146,7 +146,7 @@ export default function WishlistScreen() {
         style={styles.itemContent}
         onPress={() => router.push(`/product/${item.id}`)}
       >
-        <Image source={{ uri: item.image }} style={styles.itemImage} />
+        <Image source={typeof item.image === 'string' ? { uri: item.image } : item.image} style={styles.itemImage} />
         <View style={styles.itemInfo}>
           <Text style={styles.fabricType}>{item.fabricType}</Text>
           <Text style={styles.itemName}>{item.name}</Text>

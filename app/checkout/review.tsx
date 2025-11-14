@@ -112,7 +112,7 @@ export default function OrderReviewScreen() {
           <Text style={styles.sectionTitle}>Order Items</Text>
           {bagItems.map((item) => (
             <View key={item.id} style={styles.itemCard}>
-              <Image source={{ uri: item.image }} style={styles.itemImage} />
+              <Image source={typeof item.image === 'string' ? { uri: item.image } : item.image} style={styles.itemImage} />
               <View style={styles.itemInfo}>
                 <Text style={styles.itemName}>{item.name}</Text>
                 <Text style={styles.itemVariant}>

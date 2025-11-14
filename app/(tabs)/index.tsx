@@ -19,6 +19,7 @@ import {
   removeFromWishlist,
   isInWishlist,
   addToBag,
+  imageSourceToString,
 } from '@/services/storage';
 import FilterModal, { FilterState } from '@/components/FilterModal';
 
@@ -70,7 +71,7 @@ export default function ProductCollectionScreen() {
         name: product.name,
         price: product.price,
         originalPrice: product.originalPrice,
-        image: product.image,
+        image: imageSourceToString(product.image),
         fabricType: product.fabricType,
         rating: product.rating,
       });
@@ -92,7 +93,7 @@ export default function ProductCollectionScreen() {
       name: product.name,
       price: product.price,
       originalPrice: product.originalPrice,
-      image: product.image,
+      image: imageSourceToString(product.image),
       fabricType: product.fabricType,
       size: defaultSize,
       color: defaultColor.name,
@@ -223,7 +224,7 @@ export default function ProductCollectionScreen() {
       >
         <View style={styles.productImageContainer}>
           <Image
-            source={{ uri: product.image }}
+            source={typeof product.image === 'string' ? { uri: product.image } : product.image}
             style={styles.productImage}
             resizeMode="cover"
           />

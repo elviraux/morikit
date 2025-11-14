@@ -19,6 +19,7 @@ import {
   removeFromWishlist,
   isInWishlist,
   addToBag,
+  imageSourceToString,
 } from '@/services/storage';
 
 const COLORS = {
@@ -120,7 +121,7 @@ export default function ProductDetailScreen() {
         name: product.name,
         price: product.price,
         originalPrice: product.originalPrice,
-        image: product.image,
+        image: imageSourceToString(product.image),
         fabricType: product.fabricType,
         rating: product.rating,
       });
@@ -149,7 +150,7 @@ export default function ProductDetailScreen() {
       name: product.name,
       price: product.price,
       originalPrice: product.originalPrice,
-      image: product.image,
+      image: imageSourceToString(product.image),
       fabricType: product.fabricType,
       size: selectedSize,
       color: selectedColor,
@@ -223,7 +224,7 @@ export default function ProductDetailScreen() {
         {product.images.map((image, index) => (
           <Image
             key={index}
-            source={{ uri: image }}
+            source={typeof image === 'string' ? { uri: image } : image}
             style={styles.galleryImage}
             resizeMode="cover"
           />
