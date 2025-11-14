@@ -81,13 +81,19 @@ export default function ShoppingBagScreen() {
   };
 
   const renderHeader = () => (
-    <View style={styles.header}>
-      <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-        <Ionicons name="arrow-back" size={24} color={COLORS.charcoal} />
-      </TouchableOpacity>
-      <Text style={styles.headerTitle}>Shopping Bag</Text>
-      <View style={styles.headerPlaceholder} />
-    </View>
+    <>
+      {/* Top Banner */}
+      <View style={styles.topBanner}>
+        <Text style={styles.bannerText}>
+          FREE SHIPPING WHEN YOU SPEND ABOVE $100
+        </Text>
+      </View>
+
+      {/* Header */}
+      <View style={styles.header}>
+        <Text style={styles.logo}>MORI</Text>
+      </View>
+    </>
   );
 
   const renderEmptyState = () => (
@@ -269,24 +275,30 @@ const styles = StyleSheet.create({
   scrollView: {
     flex: 1,
   },
+  topBanner: {
+    backgroundColor: COLORS.sage,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
+  bannerText: {
+    color: COLORS.charcoal,
+    fontSize: 12,
+    fontWeight: '600',
+    letterSpacing: 0.5,
+  },
   header: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
+    justifyContent: 'center',
     paddingHorizontal: 16,
     paddingVertical: 12,
     backgroundColor: COLORS.white,
   },
-  backButton: {
-    padding: 8,
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: '600',
+  logo: {
+    fontSize: 28,
+    fontWeight: '300',
+    letterSpacing: 4,
     color: COLORS.charcoal,
-  },
-  headerPlaceholder: {
-    width: 40,
   },
   itemCount: {
     fontSize: 14,
