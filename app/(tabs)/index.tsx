@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import {
   View,
   Text,
@@ -8,11 +8,18 @@ import {
   Image,
   StatusBar,
   Dimensions,
+  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { MOCK_PRODUCTS } from '@/data/mockProducts';
+import {
+  addToWishlist,
+  removeFromWishlist,
+  isInWishlist,
+  addToBag,
+} from '@/services/storage';
 
 // Color Palette
 const COLORS = {
@@ -23,14 +30,93 @@ const COLORS = {
   white: '#FFFFFF',
 };
 
+type AgeRange = '0-2y' | '3-6y' | '7-8y' | null;
+
 export default function ProductCollectionScreen() {
   const router = useRouter();
+  const [selectedAgeRange, setSelectedAgeRange] = useState<AgeRange>(null);
+  const [wishlistStatuses, setWishlistStatuses] = useState<Record<string, boolean>>({});
 
   useFocusEffect(
     useCallback(() => {
-      // Refresh on focus
+      loadWishlistStatuses();
     }, [])
   );
+
+  const loadWishlistStatuses = async () => {
+    const statuses: Record<string, boolean> = {};
+    for (const product of MOCK_PRODUCTS) {
+      statuses[product.id] = await isInWishlist(product.id);
+    }
+    setWishlistStatuses(statuses);
+  };
+
+  const handleAgeRangeFilter = (age: AgeRange) => {
+    if (selectedAgeRange === age) {
+      setSelectedAgeRange(null); // Deselect if already selected
+    } else {
+      setSelectedAgeRange(age);
+    }
+  };
+
+  const toggleWishlist = async (productId: string) => {
+    const product = MOCK_PRODUCTS.find((p) => p.id === productId);
+    if (!product) return;
+
+    const isCurrentlyInWishlist = wishlistStatuses[productId];
+
+    if (isCurrentlyInWishlist) {
+      await removeFromWishlist(productId);
+      setWishlistStatuses((prev) => ({ ...prev, [productId]: false }));
+    } else {
+      await addToWishlist({
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        originalPrice: product.originalPrice,
+        image: product.image,
+        fabricType: product.fabricType,
+        rating: product.rating,
+      });
+      setWishlistStatuses((prev) => ({ ...prev, [productId]: true }));
+    }
+  };
+
+  const handleQuickShop = async (productId: string) => {
+    const product = MOCK_PRODUCTS.find((p) => p.id === productId);
+    if (!product) return;
+
+    // Use default size and color for quick shop
+    const defaultSize = product.sizes[0];
+    const defaultColor = product.colors[0];
+
+    await addToBag({
+      id: '',
+      productId: product.id,
+      name: product.name,
+      price: product.price,
+      originalPrice: product.originalPrice,
+      image: product.image,
+      fabricType: product.fabricType,
+      size: defaultSize,
+      color: defaultColor.name,
+      colorHex: defaultColor.hex,
+      quantity: 1,
+    });
+
+    Alert.alert(
+      'Added to Bag',
+      `${product.name} (${defaultSize}, ${defaultColor.name}) has been added to your bag`,
+      [
+        { text: 'Continue Shopping', style: 'cancel' },
+        { text: 'View Bag', onPress: () => router.push('/(tabs)/bag') },
+      ]
+    );
+  };
+
+  const filteredProducts = selectedAgeRange
+    ? MOCK_PRODUCTS.filter((product) => product.ageRange === selectedAgeRange)
+    : MOCK_PRODUCTS;
 
   const renderHeader = () => (
     <>
@@ -84,18 +170,19 @@ export default function ProductCollectionScreen() {
 
       {/* Age Range Pills */}
       <View style={styles.agePillsContainer}>
-        {['0-2y', '3-6y', '7-8y'].map((age, index) => (
+        {(['0-2y', '3-6y', '7-8y'] as const).map((age) => (
           <TouchableOpacity
             key={age}
             style={[
               styles.agePill,
-              index === 0 && styles.agePillActive,
+              selectedAgeRange === age && styles.agePillActive,
             ]}
+            onPress={() => handleAgeRangeFilter(age)}
           >
             <Text
               style={[
                 styles.agePillText,
-                index === 0 && styles.agePillTextActive,
+                selectedAgeRange === age && styles.agePillTextActive,
               ]}
             >
               {age}
@@ -106,75 +193,109 @@ export default function ProductCollectionScreen() {
     </View>
   );
 
-  const renderProductCard = (product: typeof MOCK_PRODUCTS[0]) => (
-    <TouchableOpacity
-      key={product.id}
-      style={styles.productCard}
-      onPress={() => router.push(`/product/${product.id}`)}
-      activeOpacity={0.9}
-    >
-      <View style={styles.productImageContainer}>
-        <Image
-          source={{ uri: product.image }}
-          style={styles.productImage}
-          resizeMode="cover"
-        />
-      </View>
+  const renderProductCard = (product: typeof MOCK_PRODUCTS[0]) => {
+    const isWishlisted = wishlistStatuses[product.id] || false;
 
-      <View style={styles.productInfo}>
-        <Text style={styles.fabricType}>{product.fabricType}</Text>
-        <Text style={styles.productName}>{product.name}</Text>
-
-        <View style={styles.ratingContainer}>
-          <Ionicons name="star" size={14} color="#FFD700" />
-          <Text style={styles.ratingText}>{product.rating}</Text>
+    return (
+      <TouchableOpacity
+        key={product.id}
+        style={styles.productCard}
+        onPress={() => router.push(`/product/${product.id}`)}
+        activeOpacity={0.9}
+      >
+        <View style={styles.productImageContainer}>
+          <Image
+            source={{ uri: product.image }}
+            style={styles.productImage}
+            resizeMode="cover"
+          />
+          {/* Wishlist Heart Icon */}
+          <TouchableOpacity
+            style={styles.wishlistIconContainer}
+            onPress={(e) => {
+              e.stopPropagation();
+              toggleWishlist(product.id);
+            }}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          >
+            <Ionicons
+              name={isWishlisted ? 'heart' : 'heart-outline'}
+              size={22}
+              color={isWishlisted ? COLORS.coral : COLORS.charcoal}
+            />
+          </TouchableOpacity>
         </View>
 
-        <View style={styles.priceContainer}>
-          <Text style={styles.price}>${product.price.toFixed(2)}</Text>
-          {product.originalPrice && (
-            <Text style={styles.originalPrice}>
-              ${product.originalPrice.toFixed(2)}
-            </Text>
-          )}
-        </View>
+        <View style={styles.productInfo}>
+          <Text style={styles.fabricType}>{product.fabricType}</Text>
+          <Text style={styles.productName}>{product.name}</Text>
 
-        {product.discount && (
-          <Text style={styles.discountText}>{product.discount}</Text>
-        )}
+          <View style={styles.ratingContainer}>
+            <Ionicons name="star" size={14} color="#FFD700" />
+            <Text style={styles.ratingText}>{product.rating}</Text>
+          </View>
 
-        <View style={styles.colorSwatchesContainer}>
-          <View style={styles.colorSwatches}>
-            {product.colors.slice(0, 5).map((color, index) => (
-              <View
-                key={index}
-                style={[
-                  styles.colorSwatch,
-                  { backgroundColor: color.hex },
-                ]}
-              />
-            ))}
-            {product.availableColors > 5 && (
-              <View style={styles.colorMore}>
-                <Text style={styles.colorMoreText}>
-                  +{product.availableColors - 5}
-                </Text>
-              </View>
+          <View style={styles.priceContainer}>
+            <Text style={styles.price}>${product.price.toFixed(2)}</Text>
+            {product.originalPrice && (
+              <Text style={styles.originalPrice}>
+                ${product.originalPrice.toFixed(2)}
+              </Text>
             )}
           </View>
-        </View>
 
-        <View style={styles.quickShopButton}>
-          <Ionicons name="add-circle-outline" size={24} color={COLORS.charcoal} />
-          <Text style={styles.quickShopText}>quick shop</Text>
+          {product.discount && (
+            <Text style={styles.discountText}>{product.discount}</Text>
+          )}
+
+          <View style={styles.colorSwatchesContainer}>
+            <View style={styles.colorSwatches}>
+              {product.colors.slice(0, 5).map((color, index) => (
+                <View
+                  key={index}
+                  style={[
+                    styles.colorSwatch,
+                    { backgroundColor: color.hex },
+                  ]}
+                />
+              ))}
+              {product.availableColors > 5 && (
+                <View style={styles.colorMore}>
+                  <Text style={styles.colorMoreText}>
+                    +{product.availableColors - 5}
+                  </Text>
+                </View>
+              )}
+            </View>
+          </View>
+
+          <TouchableOpacity
+            style={styles.quickShopButton}
+            onPress={(e) => {
+              e.stopPropagation();
+              handleQuickShop(product.id);
+            }}
+          >
+            <Ionicons name="add-circle-outline" size={24} color={COLORS.charcoal} />
+            <Text style={styles.quickShopText}>quick shop</Text>
+          </TouchableOpacity>
         </View>
-      </View>
-    </TouchableOpacity>
-  );
+      </TouchableOpacity>
+    );
+  };
 
   const renderProductGrid = () => (
     <View style={styles.productGrid}>
-      {MOCK_PRODUCTS.map((product) => renderProductCard(product))}
+      {filteredProducts.length > 0 ? (
+        filteredProducts.map((product) => renderProductCard(product))
+      ) : (
+        <View style={styles.emptyState}>
+          <Ionicons name="sad-outline" size={60} color={COLORS.charcoal} opacity={0.3} />
+          <Text style={styles.emptyStateText}>
+            No products found for this age range
+          </Text>
+        </View>
+      )}
     </View>
   );
 
@@ -217,49 +338,16 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
     paddingHorizontal: 16,
     paddingVertical: 12,
     backgroundColor: COLORS.white,
-  },
-  headerLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-    gap: 12,
-  },
-  headerRight: {
-    flex: 1,
-    alignItems: 'flex-end',
-  },
-  iconButton: {
-    padding: 8,
   },
   logo: {
     fontSize: 28,
     fontWeight: '300',
     letterSpacing: 4,
     color: COLORS.charcoal,
-  },
-  cartButton: {
-    padding: 8,
-    position: 'relative',
-  },
-  cartBadge: {
-    position: 'absolute',
-    top: 4,
-    right: 4,
-    backgroundColor: '#A8C5E8',
-    borderRadius: 10,
-    width: 20,
-    height: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  cartBadgeText: {
-    color: COLORS.white,
-    fontSize: 10,
-    fontWeight: '600',
   },
   heroSection: {
     width: '100%',
@@ -377,10 +465,27 @@ const styles = StyleSheet.create({
     width: '100%',
     aspectRatio: 1,
     backgroundColor: COLORS.cream,
+    position: 'relative',
   },
   productImage: {
     width: '100%',
     height: '100%',
+  },
+  wishlistIconContainer: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    backgroundColor: COLORS.white,
+    borderRadius: 20,
+    width: 36,
+    height: 36,
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
   },
   productInfo: {
     padding: 12,
@@ -472,12 +577,23 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 6,
     paddingVertical: 8,
-    pointerEvents: 'none',
   },
   quickShopText: {
     fontSize: 12,
     color: COLORS.charcoal,
     fontWeight: '500',
+  },
+  emptyState: {
+    width: '100%',
+    paddingVertical: 60,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  emptyStateText: {
+    fontSize: 16,
+    color: COLORS.charcoal,
+    opacity: 0.5,
+    marginTop: 16,
   },
   bottomPadding: {
     height: 40,

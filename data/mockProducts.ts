@@ -3,11 +3,11 @@ import { Product } from '@/types/product';
 export const MOCK_PRODUCTS: Product[] = [
   {
     id: '1',
-    image: 'https://replicate.delivery/xezq/dUamu3UgXkr0GJJiF8nCphtbf8HFMOqQmxudWRN5QbjqbM0KA/out-0.webp',
+    image: 'https://replicate.delivery/czjl/5azypGpS61IEJFNPCVNX0rMhJZoFvAuetB596ZSONRzoOh0KA/out-0.webp',
     images: [
-      'https://replicate.delivery/xezq/dUamu3UgXkr0GJJiF8nCphtbf8HFMOqQmxudWRN5QbjqbM0KA/out-0.webp',
-      'https://replicate.delivery/xezq/dUamu3UgXkr0GJJiF8nCphtbf8HFMOqQmxudWRN5QbjqbM0KA/out-0.webp',
-      'https://replicate.delivery/xezq/dUamu3UgXkr0GJJiF8nCphtbf8HFMOqQmxudWRN5QbjqbM0KA/out-0.webp',
+      'https://replicate.delivery/czjl/5azypGpS61IEJFNPCVNX0rMhJZoFvAuetB596ZSONRzoOh0KA/out-0.webp',
+      'https://replicate.delivery/czjl/5azypGpS61IEJFNPCVNX0rMhJZoFvAuetB596ZSONRzoOh0KA/out-0.webp',
+      'https://replicate.delivery/czjl/5azypGpS61IEJFNPCVNX0rMhJZoFvAuetB596ZSONRzoOh0KA/out-0.webp',
     ],
     fabricType: 'ribbed fabric',
     name: 'Ribbed Clever Zip Footed Baby Pajamas',
@@ -29,14 +29,15 @@ export const MOCK_PRODUCTS: Product[] = [
     sizes: ['0-3M', '3-6M', '6-9M', '9-12M', '12-18M', '18-24M'],
     description:
       'Super soft ribbed fabric with a clever two-way zipper for easy diaper changes. Made from 100% organic cotton for ultimate comfort and breathability. Perfect for day and night wear.',
+    ageRange: '0-2y',
   },
   {
     id: '2',
-    image: 'https://replicate.delivery/xezq/W9NoAydtq9L1EBDnqZXS9409o8AbaFVZhwuA6xnY0bh1NGaF/out-0.webp',
+    image: 'https://replicate.delivery/czjl/h8xXaePUY51f4E34tVtoA4lTZmofUV8AthmpvCfJnndp1JkWB/out-0.webp',
     images: [
-      'https://replicate.delivery/xezq/W9NoAydtq9L1EBDnqZXS9409o8AbaFVZhwuA6xnY0bh1NGaF/out-0.webp',
-      'https://replicate.delivery/xezq/W9NoAydtq9L1EBDnqZXS9409o8AbaFVZhwuA6xnY0bh1NGaF/out-0.webp',
-      'https://replicate.delivery/xezq/W9NoAydtq9L1EBDnqZXS9409o8AbaFVZhwuA6xnY0bh1NGaF/out-0.webp',
+      'https://replicate.delivery/czjl/h8xXaePUY51f4E34tVtoA4lTZmofUV8AthmpvCfJnndp1JkWB/out-0.webp',
+      'https://replicate.delivery/czjl/h8xXaePUY51f4E34tVtoA4lTZmofUV8AthmpvCfJnndp1JkWB/out-0.webp',
+      'https://replicate.delivery/czjl/h8xXaePUY51f4E34tVtoA4lTZmofUV8AthmpvCfJnndp1JkWB/out-0.webp',
     ],
     fabricType: 'signature fabric',
     name: 'Clever Zip Baby Pajamas',
@@ -55,14 +56,15 @@ export const MOCK_PRODUCTS: Product[] = [
     sizes: ['0-3M', '3-6M', '6-9M', '9-12M', '12-18M', '18-24M'],
     description:
       'Our signature fabric combines softness with durability. Features a clever zip design that makes dressing quick and easy. Temperature-regulating for year-round comfort.',
+    ageRange: '0-2y',
   },
   {
     id: '3',
-    image: 'https://replicate.delivery/xezq/GGaDU7w0e8S8fk7BzPgxNOZspO0SjivUru0ET0kZgz7X3YoVA/out-0.webp',
+    image: 'https://replicate.delivery/czjl/q5Wu1ksld8aWK9Vz6SxbYM8p4TCbxVbJw9gh0n7YDettOh0KA/out-0.webp',
     images: [
-      'https://replicate.delivery/xezq/GGaDU7w0e8S8fk7BzPgxNOZspO0SjivUru0ET0kZgz7X3YoVA/out-0.webp',
-      'https://replicate.delivery/xezq/GGaDU7w0e8S8fk7BzPgxNOZspO0SjivUru0ET0kZgz7X3YoVA/out-0.webp',
-      'https://replicate.delivery/xezq/GGaDU7w0e8S8fk7BzPgxNOZspO0SjivUru0ET0kZgz7X3YoVA/out-0.webp',
+      'https://replicate.delivery/czjl/q5Wu1ksld8aWK9Vz6SxbYM8p4TCbxVbJw9gh0n7YDettOh0KA/out-0.webp',
+      'https://replicate.delivery/czjl/q5Wu1ksld8aWK9Vz6SxbYM8p4TCbxVbJw9gh0n7YDettOh0KA/out-0.webp',
+      'https://replicate.delivery/czjl/q5Wu1ksld8aWK9Vz6SxbYM8p4TCbxVbJw9gh0n7YDettOh0KA/out-0.webp',
     ],
     fabricType: 'organic cotton',
     name: 'Soft Knit Sleep Gown',
@@ -77,14 +79,15 @@ export const MOCK_PRODUCTS: Product[] = [
     sizes: ['0-6M', '6-12M', '12-18M'],
     description:
       'Gentle sleep gown made from certified organic cotton. Elastic bottom keeps baby cozy while allowing freedom of movement. Perfect for nighttime diaper changes.',
+    ageRange: '3-6y',
   },
   {
     id: '4',
-    image: 'https://replicate.delivery/xezq/gfHfkhheqVB1uIYbjflJi5BKUOps4fHNkfXFBLXxym9N2NGaF/out-0.webp',
+    image: 'https://replicate.delivery/czjl/t7RYxGXfmeuvj0EZpBZrTvO6mATUyDsdiWfPx8EXufVw1JkWB/out-0.webp',
     images: [
-      'https://replicate.delivery/xezq/gfHfkhheqVB1uIYbjflJi5BKUOps4fHNkfXFBLXxym9N2NGaF/out-0.webp',
-      'https://replicate.delivery/xezq/gfHfkhheqVB1uIYbjflJi5BKUOps4fHNkfXFBLXxym9N2NGaF/out-0.webp',
-      'https://replicate.delivery/xezq/gfHfkhheqVB1uIYbjflJi5BKUOps4fHNkfXFBLXxym9N2NGaF/out-0.webp',
+      'https://replicate.delivery/czjl/t7RYxGXfmeuvj0EZpBZrTvO6mATUyDsdiWfPx8EXufVw1JkWB/out-0.webp',
+      'https://replicate.delivery/czjl/t7RYxGXfmeuvj0EZpBZrTvO6mATUyDsdiWfPx8EXufVw1JkWB/out-0.webp',
+      'https://replicate.delivery/czjl/t7RYxGXfmeuvj0EZpBZrTvO6mATUyDsdiWfPx8EXufVw1JkWB/out-0.webp',
     ],
     fabricType: 'ribbed fabric',
     name: 'Two-Way Zip Baby Sleeper',
@@ -100,5 +103,6 @@ export const MOCK_PRODUCTS: Product[] = [
     sizes: ['0-3M', '3-6M', '6-9M', '9-12M', '12-18M', '18-24M'],
     description:
       'Premium two-way zipper sleeper in soft ribbed fabric. Easy access for diaper changes without full undressing. Fold-over mittens and non-slip footies included.',
+    ageRange: '7-8y',
   },
 ];

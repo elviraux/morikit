@@ -12,6 +12,7 @@ export interface Product {
   availableColors: number;
   sizes: string[];
   description: string;
+  ageRange: '0-2y' | '3-6y' | '7-8y'; // Age range for filtering
 }
 
 export interface ProductColor {
