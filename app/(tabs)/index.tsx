@@ -20,6 +20,7 @@ import {
   isInWishlist,
   addToBag,
 } from '@/services/storage';
+import FilterModal, { FilterState } from '@/components/FilterModal';
 
 // Color Palette
 const COLORS = {
@@ -30,12 +31,15 @@ const COLORS = {
   white: '#FFFFFF',
 };
 
-type AgeRange = '0-2y' | '3-6y' | '7-8y' | null;
-
 export default function ProductCollectionScreen() {
   const router = useRouter();
-  const [selectedAgeRange, setSelectedAgeRange] = useState<AgeRange>(null);
   const [wishlistStatuses, setWishlistStatuses] = useState<Record<string, boolean>>({});
+  const [filterModalVisible, setFilterModalVisible] = useState(false);
+  const [filters, setFilters] = useState<FilterState>({
+    categories: [],
+    genders: [],
+    ageRanges: [],
+  });
 
   useFocusEffect(
     useCallback(() => {
@@ -49,14 +53,6 @@ export default function ProductCollectionScreen() {
       statuses[product.id] = await isInWishlist(product.id);
     }
     setWishlistStatuses(statuses);
-  };
-
-  const handleAgeRangeFilter = (age: AgeRange) => {
-    if (selectedAgeRange === age) {
-      setSelectedAgeRange(null); // Deselect if already selected
-    } else {
-      setSelectedAgeRange(age);
-    }
   };
 
   const toggleWishlist = async (productId: string) => {
@@ -114,9 +110,33 @@ export default function ProductCollectionScreen() {
     );
   };
 
-  const filteredProducts = selectedAgeRange
-    ? MOCK_PRODUCTS.filter((product) => product.ageRange === selectedAgeRange)
-    : MOCK_PRODUCTS;
+  const handleApplyFilters = (newFilters: FilterState) => {
+    setFilters(newFilters);
+  };
+
+  // Apply filters to products
+  const filteredProducts = MOCK_PRODUCTS.filter((product) => {
+    // If no filters selected, show all
+    const hasAnyFilter =
+      filters.categories.length > 0 ||
+      filters.genders.length > 0 ||
+      filters.ageRanges.length > 0;
+
+    if (!hasAnyFilter) return true;
+
+    // Check if product matches all selected filters (AND logic)
+    const matchesCategory =
+      filters.categories.length === 0 || filters.categories.includes(product.category);
+    const matchesGender =
+      filters.genders.length === 0 || filters.genders.includes(product.gender);
+    const matchesAge =
+      filters.ageRanges.length === 0 || filters.ageRanges.includes(product.ageRange);
+
+    return matchesCategory && matchesGender && matchesAge;
+  });
+
+  const activeFilterCount =
+    filters.categories.length + filters.genders.length + filters.ageRanges.length;
 
   const renderHeader = () => (
     <>
@@ -158,9 +178,15 @@ export default function ProductCollectionScreen() {
     <View style={styles.filterSection}>
       {/* Filter and Sort Row */}
       <View style={styles.filterRow}>
-        <TouchableOpacity style={styles.filterButton}>
-          <Text style={styles.filterButtonText}>filter</Text>
-          <Ionicons name="chevron-down" size={16} color={COLORS.charcoal} />
+        <TouchableOpacity
+          style={styles.filterButton}
+          onPress={() => setFilterModalVisible(true)}
+          activeOpacity={0.7}
+        >
+          <Text style={styles.filterButtonText}>
+            Filter{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+          </Text>
+          <Ionicons name="options-outline" size={16} color={COLORS.charcoal} />
         </TouchableOpacity>
         <View style={styles.sortContainer}>
           <Text style={styles.sortText}>sort by: </Text>
@@ -168,28 +194,20 @@ export default function ProductCollectionScreen() {
         </View>
       </View>
 
-      {/* Age Range Pills */}
-      <View style={styles.agePillsContainer}>
-        {(['0-2y', '3-6y', '7-8y'] as const).map((age) => (
+      {/* Active Filters Summary */}
+      {activeFilterCount > 0 && (
+        <View style={styles.activeFiltersContainer}>
+          <Text style={styles.activeFiltersText}>
+            {activeFilterCount} filter{activeFilterCount !== 1 ? 's' : ''} active •{' '}
+            {filteredProducts.length} product{filteredProducts.length !== 1 ? 's' : ''}
+          </Text>
           <TouchableOpacity
-            key={age}
-            style={[
-              styles.agePill,
-              selectedAgeRange === age && styles.agePillActive,
-            ]}
-            onPress={() => handleAgeRangeFilter(age)}
+            onPress={() => setFilters({ categories: [], genders: [], ageRanges: [] })}
           >
-            <Text
-              style={[
-                styles.agePillText,
-                selectedAgeRange === age && styles.agePillTextActive,
-              ]}
-            >
-              {age}
-            </Text>
+            <Text style={styles.clearFiltersText}>Clear All</Text>
           </TouchableOpacity>
-        ))}
-      </View>
+        </View>
+      )}
     </View>
   );
 
@@ -290,10 +308,16 @@ export default function ProductCollectionScreen() {
         filteredProducts.map((product) => renderProductCard(product))
       ) : (
         <View style={styles.emptyState}>
-          <Ionicons name="sad-outline" size={60} color={COLORS.charcoal} opacity={0.3} />
+          <Ionicons name="search-outline" size={60} color={COLORS.charcoal} opacity={0.3} />
           <Text style={styles.emptyStateText}>
-            No products found for this age range
+            No products match your filters
           </Text>
+          <TouchableOpacity
+            style={styles.clearFiltersButton}
+            onPress={() => setFilters({ categories: [], genders: [], ageRanges: [] })}
+          >
+            <Text style={styles.clearFiltersButtonText}>Clear Filters</Text>
+          </TouchableOpacity>
         </View>
       )}
     </View>
@@ -312,6 +336,13 @@ export default function ProductCollectionScreen() {
         {renderProductGrid()}
         <View style={styles.bottomPadding} />
       </ScrollView>
+
+      <FilterModal
+        visible={filterModalVisible}
+        onClose={() => setFilterModalVisible(false)}
+        filters={filters}
+        onApply={handleApplyFilters}
+      />
     </SafeAreaView>
   );
 }
@@ -389,7 +420,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 16,
   },
   filterButton: {
     flexDirection: 'row',
@@ -420,28 +450,21 @@ const styles = StyleSheet.create({
     color: COLORS.charcoal,
     fontWeight: '600',
   },
-  agePillsContainer: {
+  activeFiltersContainer: {
     flexDirection: 'row',
-    gap: 12,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 12,
+    paddingVertical: 8,
   },
-  agePill: {
-    paddingVertical: 10,
-    paddingHorizontal: 24,
-    borderRadius: 24,
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.sage,
-  },
-  agePillActive: {
-    backgroundColor: COLORS.sage,
-  },
-  agePillText: {
-    fontSize: 14,
+  activeFiltersText: {
+    fontSize: 13,
     color: COLORS.charcoal,
-    fontWeight: '500',
+    opacity: 0.7,
   },
-  agePillTextActive: {
-    color: COLORS.charcoal,
+  clearFiltersText: {
+    fontSize: 13,
+    color: COLORS.sage,
     fontWeight: '600',
   },
   productGrid: {
@@ -594,6 +617,18 @@ const styles = StyleSheet.create({
     color: COLORS.charcoal,
     opacity: 0.5,
     marginTop: 16,
+    marginBottom: 20,
+  },
+  clearFiltersButton: {
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    backgroundColor: COLORS.sage,
+    borderRadius: 8,
+  },
+  clearFiltersButtonText: {
+    fontSize: 14,
+    color: COLORS.white,
+    fontWeight: '600',
   },
   bottomPadding: {
     height: 40,
